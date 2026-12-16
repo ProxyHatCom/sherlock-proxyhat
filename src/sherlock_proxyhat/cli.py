@@ -27,7 +27,7 @@ from collections.abc import Sequence
 
 from proxyhat import build_connection_url
 
-from sherlock_proxyhat._resolve import ProxyHatConfigError, resolve_credentials
+from sherlock_proxyhat._resolve import ProxyHatConfigError, require_region_for_city, resolve_credentials
 
 # Sherlock makes one proxy serve the entire multi-site run, so the sensible
 # default is to rotate: a fresh residential IP per connection spreads the load
@@ -52,7 +52,7 @@ def proxyhat_proxy_url(
 
     Resolves credentials (``api_key``/``PROXYHAT_API_KEY`` auto-picks an active
     sub-user, or pass ``username``/``password``) then builds a connection URL like
-    ``http://<user>-country-us:<pass>@gate.proxyhat.com:8080`` (or ``socks5://…:1080``)
+    ``http://<user>-country-us:<pass>@gate.proxyhat.com:8080`` (or ``socks5h://…:1080``)
     via the official ``proxyhat`` SDK's targeting grammar.
 
     Rotating by default (``sticky=None``): the gateway hands out a fresh
@@ -67,6 +67,7 @@ def proxyhat_proxy_url(
         password=password,
         sub_user=sub_user,
     )
+    require_region_for_city(region, city)
     return build_connection_url(
         username=user,
         password=pw,
@@ -234,7 +235,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
     try:
         command, proxy_url = _plan(argv)
-    except (ProxyHatConfigError, FileNotFoundError) as exc:
+    except (ProxyHatConfigError, FileNotFoundError, ValueError) as exc:
         print(str(exc), file=sys.stderr)
         return 2
 

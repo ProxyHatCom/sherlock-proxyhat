@@ -78,7 +78,7 @@ class TestBuildCommand:
 
     def test_socks5_protocol(self):
         cmd = build_command([*CREDS, "--proxyhat-protocol", "socks5", "johndoe"])
-        assert cmd[2].startswith("socks5://ph-1-country-any:pw@gate.proxyhat.com:1080")
+        assert cmd[2].startswith("socks5h://ph-1-country-any:pw@gate.proxyhat.com:1080")
 
     def test_user_supplied_proxy_wins(self, capsys):
         cmd = build_command([*CREDS, "johndoe", "--proxy", "socks5://127.0.0.1:9050"])
@@ -129,3 +129,10 @@ class TestMain:
         for var in ("PROXYHAT_API_KEY", "PROXYHAT_USERNAME", "PROXYHAT_PASSWORD", "PROXYHAT_SUBUSER"):
             monkeypatch.delenv(var, raising=False)
         assert main(["johndoe"]) == 2
+
+
+def test_city_without_region_is_clean_cli_error(fake_which, capsys):
+    rc = main([*CREDS, "--proxyhat-city", "los_angeles", "someuser"])
+    err = capsys.readouterr().err
+    assert rc == 2
+    assert "region" in err and "Traceback" not in err
