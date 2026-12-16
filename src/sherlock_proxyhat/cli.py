@@ -52,7 +52,7 @@ def proxyhat_proxy_url(
 
     Resolves credentials (``api_key``/``PROXYHAT_API_KEY`` auto-picks an active
     sub-user, or pass ``username``/``password``) then builds a connection URL like
-    ``http://<user>-country-us:<pass>@gate.proxyhat.com:8080`` (or ``socks5://…:1080``)
+    ``http://<user>-country-us:<pass>@gate.proxyhat.com:8080`` (or ``socks5h://…:1080``)
     via the official ``proxyhat`` SDK's targeting grammar.
 
     Rotating by default (``sticky=None``): the gateway hands out a fresh

@@ -57,7 +57,7 @@ class TestProxyUrl:
 
     def test_socks5_protocol(self):
         url = proxyhat_proxy_url(username="ph-1", password="pw", protocol="socks5")
-        assert url.startswith("socks5://ph-1-country-any:pw@gate.proxyhat.com:1080")
+        assert url.startswith("socks5h://ph-1-country-any:pw@gate.proxyhat.com:1080")
 
 
 class TestCredentialResolution:
