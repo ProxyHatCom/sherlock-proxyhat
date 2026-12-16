@@ -3,7 +3,7 @@
 Runs Sherlock username lookups through ProxyHat (`sherlock-proxyhat` CLI).
 
 - Package: `sherlock-proxyhat` (import `sherlock_proxyhat`), Python, source in `src/sherlock_proxyhat/`.
-- Gateway: `gate.proxyhat.com` - HTTP proxy on port 8080, SOCKS5 on 1080 (use `socks5h`, DNS resolved at the gateway).
+- Gateway: `gate.proxyhat.com` - HTTP proxy on port 8080, SOCKS5 on 1080 (use socks5h:// where the client supports it (Chromium/Playwright/Puppeteer don't — use http://)).
 - Session default: rotating by default; `--proxyhat-sticky` opt-in.
 
 ## Config
