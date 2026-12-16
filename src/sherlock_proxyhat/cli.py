@@ -27,7 +27,7 @@ from collections.abc import Sequence
 
 from proxyhat import build_connection_url
 
-from sherlock_proxyhat._resolve import ProxyHatConfigError, resolve_credentials
+from sherlock_proxyhat._resolve import ProxyHatConfigError, require_region_for_city, resolve_credentials
 
 # Sherlock makes one proxy serve the entire multi-site run, so the sensible
 # default is to rotate: a fresh residential IP per connection spreads the load
@@ -67,6 +67,7 @@ def proxyhat_proxy_url(
         password=password,
         sub_user=sub_user,
     )
+    require_region_for_city(region, city)
     return build_connection_url(
         username=user,
         password=pw,

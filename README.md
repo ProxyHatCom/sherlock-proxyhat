@@ -111,6 +111,14 @@ The launcher parses out its `--proxyhat-*` options, resolves your gateway creden
 
 This launcher wraps Sherlock's existing `--proxy` flag on purpose — it's the honest, low-friction way to ship today. A **planned follow-up** is an upstream PR to Sherlock adding a native `--proxyhat` flag (resolve credentials and geo-target from within Sherlock itself, no wrapper), so ProxyHat becomes a first-class option in the tool. Until that lands, this package is the supported path.
 
+## Parallel use
+
+This integration rotates by default (a fresh IP per connection). If you set `--proxyhat-sticky`, a sticky `sid` pins one exit IP and saturates at roughly 4-5 parallel tunnels — Sherlock checks many sites in parallel, so keep the default rotating mode for full runs.
+
+## Docs
+
+Full gateway reference (username grammar, ports, sticky vs rotating, city needs region): <https://docs.proxyhat.com/connecting>. Agent-oriented notes: [AGENTS.md](AGENTS.md).
+
 ## License
 
 MIT © [ProxyHat](https://proxyhat.com)
