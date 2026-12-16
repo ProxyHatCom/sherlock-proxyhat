@@ -235,7 +235,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
     try:
         command, proxy_url = _plan(argv)
-    except (ProxyHatConfigError, FileNotFoundError) as exc:
+    except (ProxyHatConfigError, FileNotFoundError, ValueError) as exc:
         print(str(exc), file=sys.stderr)
         return 2
 

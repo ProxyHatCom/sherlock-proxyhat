@@ -33,7 +33,7 @@ classifiers = [
     "Topic :: Internet :: Proxy Servers",
     "Topic :: Security",
 ]
-dependencies = ["proxyhat>=0.2.0,<1.0"]
+dependencies = ["proxyhat>=0.2.0,<0.3"]
 
 [project.scripts]
 sherlock-proxyhat = "sherlock_proxyhat.cli:main"
